@@ -37,6 +37,8 @@
 <link rel="stylesheet" href="assets/sections/roles/roles.css">
 <link rel="stylesheet" href="assets/sections/processus/processus.css">
 <link rel="stylesheet" href="assets/sections/cv-modal/cv-modal.css">
+<link rel="stylesheet" href="assets/sections/bandeau/bandeau.css">
+<link rel="stylesheet" href="assets/sections/peek/peek.css">
 </head>
 <body>
 
@@ -151,6 +153,11 @@
     </div>
   </section>
 
+  <!-- BANDEAU DÉFILANT -->
+  <div class="bandeau" id="bandeau" aria-hidden="true">
+    <div class="bandeau-track"></div>
+  </div>
+
   <!-- CINÉMATIQUE scroll-driven -->
   <section class="cinematic" id="cinematic">
     <div class="cinematic-scroll">
@@ -181,10 +188,10 @@
     </div>
   </section>
 
-  <!-- STATS -->
+  <!-- STATS / IMPACT -->
   <section class="stats" id="stats">
     <div class="section-inner">
-      <div id="statsGrid"></div>
+      <!-- en-tête + contenu injectés par stats.js -->
     </div>
   </section>
 

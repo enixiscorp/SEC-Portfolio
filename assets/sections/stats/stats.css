@@ -1,119 +1,147 @@
-.stats{ position:relative; z-index:1; padding:40px 0 100px; }
+/* =====================================================
+   SECTION STATS / IMPACT
+   Cercle orbital sur fond sombre, légende centrale
+   ===================================================== */
 
-/* ---------- valeurs communes à la carte (pile / cercle / grille statique) ---------- */
-.stat-card{
-  background:#f5f6fa; border:none; border-radius:var(--radius);
-  padding:30px 22px; text-align:center; color:#11131c;
-  transition: transform .3s, box-shadow .3s;
-  box-shadow:0 20px 50px rgba(0,0,0,.28);
+.stats{
+  position:relative; z-index:1;
+  padding:100px 0 110px;
+  background:var(--bg);
+  overflow:hidden;
 }
-.stat-icon{
-  width:56px; height:56px; border-radius:50%; margin:0 auto 18px;
-  display:flex; align-items:center; justify-content:center;
-  background:var(--blue); color:#fff; box-shadow:var(--shadow-blue);
-  transition: width .3s, height .3s, margin .3s;
-}
-.stat-icon svg{ width:24px; height:24px; }
-.stat-num{ font-family:var(--ff-display); font-size:clamp(26px,4vw,36px); font-weight:800; color:#11131c; transition: font-size .3s; }
-.stat-label{ font-size:13px; color:#5c6272; margin-top:10px; line-height:1.45; font-weight:500; }
-.stat-markets{ margin-top:8px; }
-.stat-markets-preview, .stat-markets-full{ font-size:12px; color:#868ca0; line-height:1.5; }
-.stat-markets-full{ display:none; }
-.stat-card.markets-expanded .stat-markets-preview{ display:none; }
-.stat-card.markets-expanded .stat-markets-full{ display:inline; }
-.stat-toggle{
-  display:inline-flex; align-items:center; gap:3px; margin-top:10px; background:none; border:none; cursor:pointer;
-  font-size:12.5px; font-weight:600; color:var(--blue);
-}
-.stat-toggle .ic-chev{ width:15px; height:15px; transition:transform .25s; }
-.stat-card.markets-expanded .stat-toggle .ic-chev{ transform:rotate(180deg); }
 
-/* ---------- repli : grille statique (mobile, ou préférence "mouvement réduit") ---------- */
-.stats-static-grid{ display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; }
-.stats-static-grid .stat-card:hover{ transform:translateY(-6px); box-shadow:0 26px 60px rgba(0,102,204,.3); }
+.stats-header{
+  text-align:center; margin-bottom:60px;
+}
+.stats-header h2{
+  font-family:var(--ff-display);
+  font-size:clamp(28px,4.5vw,46px);
+  font-weight:800; color:var(--text);
+  margin-bottom:12px;
+}
+.stats-header p{ color:var(--muted); font-size:16px; }
 
-/* ---------- cercle tournant (grand écran) ---------- */
-.stats-orbit{
+/* ── Orbite ── */
+.stats-orbit-wrap{
   position:relative;
-  width:100%;
-  height:clamp(440px, 54vw, 640px);
+  width:clamp(320px,70vw,680px);
+  height:clamp(320px,70vw,680px);
   margin:0 auto;
 }
-.orbit-ring{
+
+/* Centre : légende */
+.stats-center{
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center; z-index:10;
+  width:220px; pointer-events:none;
+  transition:opacity .3s ease;
+}
+.stats-center-num{
+  font-family:var(--ff-display);
+  font-size:clamp(32px,6vw,52px);
+  font-weight:900; color:var(--blue-2);
+  line-height:1; margin-bottom:8px;
+  transition:all .3s ease;
+}
+.stats-center-label{
+  font-size:13px; color:var(--muted); line-height:1.5;
+  transition:all .3s ease;
+}
+.stats-center-hint{
+  font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.2); margin-top:14px;
+}
+
+/* ── Bulle orbitale ── */
+.orbit-bubble{
+  position:absolute;
+  width:92px; height:92px;
+  transform:translate(-50%,-50%);
+  cursor:pointer;
+}
+.orbit-bubble-inner{
+  width:100%; height:100%; border-radius:50%;
+  background:#f5f6fa;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  box-shadow:0 8px 28px rgba(0,0,0,.28);
+  transition:transform .3s ease, box-shadow .3s ease;
+  border:2px solid transparent;
+}
+.orbit-bubble:hover .orbit-bubble-inner,
+.orbit-bubble.active .orbit-bubble-inner{
+  transform:scale(1.14);
+  box-shadow:0 12px 40px rgba(0,102,204,.4);
+  border-color:var(--blue-2);
+}
+.orbit-bubble-icon{
+  width:32px; height:32px; border-radius:50%;
+  background:var(--blue);
+  display:flex; align-items:center; justify-content:center;
+  margin-bottom:5px; flex-shrink:0;
+}
+.orbit-bubble-icon svg{ width:16px; height:16px; color:#fff; }
+.orbit-bubble-num{
+  font-family:var(--ff-display); font-size:14px; font-weight:800;
+  color:#11131c; line-height:1;
+}
+
+/* Animation de rotation */
+.stats-orbit-ring{
   position:absolute; inset:0;
+  animation:orbitSpin 80s linear infinite;
 }
-.stats-orbit.is-active .orbit-ring{
-  animation: orbitSpin 70s linear infinite;
-}
-.stats-orbit.is-active:hover .orbit-ring{
-  animation-play-state: paused;
-}
+.stats-orbit-ring:hover{ animation-play-state:paused; }
+.stats-orbit-wrap.orbit-paused .stats-orbit-ring{ animation-play-state:paused; }
+
 @keyframes orbitSpin{
   from{ transform:rotate(0deg); }
   to{ transform:rotate(360deg); }
 }
-
-.orbit-slot{
-  position:absolute; top:50%; left:50%;
-  width:120px; height:120px;
-  margin:-60px 0 0 -60px;
-  transform: translate(0, 0) rotate(var(--stack-rot, 0deg));
-  transition: transform 1s cubic-bezier(.22,.85,.25,1);
-  z-index: var(--stack-z, 1);
-}
-.stats-orbit.is-active .orbit-slot{
-  transform: translate(var(--orbit-x, 0), var(--orbit-y, 0)) rotate(0deg);
-  z-index:1;
-}
-.orbit-slot.slot-elevated{ z-index:300 !important; }
-
-.orbit-counter{
-  width:100%; height:100%;
-  display:flex; align-items:center; justify-content:center;
-}
-.stats-orbit.is-active .orbit-counter{
-  animation: orbitSpinReverse 70s linear infinite;
-}
-.stats-orbit.is-active:hover .orbit-counter{
-  animation-play-state: paused;
-}
+/* Les bulles contre-tournent */
+.orbit-bubble{ animation:orbitSpinReverse 80s linear infinite; }
+.stats-orbit-ring:hover .orbit-bubble,
+.stats-orbit-wrap.orbit-paused .orbit-bubble{ animation-play-state:paused; }
 @keyframes orbitSpinReverse{
-  from{ transform:rotate(0deg); }
-  to{ transform:rotate(-360deg); }
+  from{ transform:translate(-50%,-50%) rotate(0deg); }
+  to{ transform:translate(-50%,-50%) rotate(-360deg); }
+}
+/* Survolé : scale override */
+.orbit-bubble:hover{
+  animation:orbitSpinReverseHover 80s linear infinite;
+  z-index:20;
+}
+@keyframes orbitSpinReverseHover{
+  from{ transform:translate(-50%,-50%) rotate(0deg) scale(1); }
+  to{ transform:translate(-50%,-50%) rotate(-360deg) scale(1); }
 }
 
-/* carte compacte en orbite (icône + chiffre), détails révélés au survol ("gros plan") */
-.stats-orbit .stat-card{
-  width:112px; height:112px; padding:12px;
-  border-radius:50%;
-  display:flex; flex-direction:column; align-items:center; justify-content:center;
-  overflow:hidden; cursor:pointer;
-  transition: width .45s cubic-bezier(.22,.85,.25,1), height .45s cubic-bezier(.22,.85,.25,1),
-    border-radius .45s ease, box-shadow .3s ease, transform .3s ease;
+/* ── Grille statique (mobile / prefers-reduced-motion) ── */
+.stats-grid-static{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
 }
-.stats-orbit .stat-card .stat-icon{ width:38px; height:38px; margin-bottom:4px; }
-.stats-orbit .stat-card .stat-num{ font-size:19px; }
-.stats-orbit .stat-card .stat-label,
-.stats-orbit .stat-card .stat-markets,
-.stats-orbit .stat-card .stat-toggle{
-  opacity:0; max-height:0; margin-top:0; overflow:hidden;
-  transition: opacity .25s ease, max-height .3s ease, margin-top .3s ease;
+.stats-grid-static .stat-card-static{
+  background:var(--card); border:1px solid var(--card-border);
+  border-radius:16px; padding:22px 16px; text-align:center;
+  transition:transform .3s, border-color .3s;
 }
-.stats-orbit .stat-card:hover{
-  width:230px; height:230px; border-radius:26px;
-  box-shadow:0 32px 70px rgba(0,0,0,.45);
+.stats-grid-static .stat-card-static:hover{
+  transform:translateY(-4px); border-color:var(--blue-2);
 }
-.stats-orbit .stat-card:hover .stat-icon{ width:56px; height:56px; margin-bottom:16px; }
-.stats-orbit .stat-card:hover .stat-num{ font-size:clamp(26px,4vw,34px); }
-.stats-orbit .stat-card:hover .stat-label,
-.stats-orbit .stat-card:hover .stat-markets,
-.stats-orbit .stat-card:hover .stat-toggle{
-  opacity:1; max-height:170px; margin-top:8px;
+.stat-card-static-icon{
+  width:44px; height:44px; border-radius:50%; background:var(--blue);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto 12px; color:#fff;
+}
+.stat-card-static-icon svg{ width:20px; height:20px; }
+.stat-card-static-num{
+  font-family:var(--ff-display); font-size:clamp(22px,3.5vw,30px);
+  font-weight:800; color:var(--text); margin-bottom:6px;
+}
+.stat-card-static-label{
+  font-size:12px; color:var(--muted); line-height:1.4;
 }
 
-@media (max-width: 900px){
-  .stats-static-grid{ grid-template-columns:repeat(2,1fr); }
-}
-@media (max-width: 960px){
-  .stats-static-grid{ grid-template-columns:repeat(2,1fr); }
+@media(max-width:900px){
+  .stats-grid-static{ grid-template-columns:repeat(2,1fr); }
 }

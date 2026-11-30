@@ -1,0 +1,35 @@
+/* =====================================================
+   BANDEAU DÉFILANT — domaines d'intervention
+   Inspiré du ticker de martketing.fr
+   ===================================================== */
+
+.bandeau{
+  position:relative; z-index:2;
+  background:var(--blue);
+  overflow:hidden; padding:14px 0;
+  border-top:1px solid rgba(255,255,255,.1);
+  border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.bandeau-track{
+  display:flex; gap:0;
+  width:max-content;
+  animation:bandeauScroll 28s linear infinite;
+  will-change:transform;
+}
+.bandeau:hover .bandeau-track{ animation-play-state:paused; }
+
+@keyframes bandeauScroll{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+
+.bandeau-item{
+  display:inline-flex; align-items:center; gap:14px;
+  padding:0 32px;
+  font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  color:rgba(255,255,255,.92); white-space:nowrap;
+}
+.bandeau-sep{
+  color:rgba(255,255,255,.4); font-size:16px; flex-shrink:0;
+}
