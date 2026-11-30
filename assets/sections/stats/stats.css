@@ -24,16 +24,18 @@
 /* ── Orbite ── */
 .stats-orbit-wrap{
   position:relative;
-  width:clamp(320px,70vw,680px);
-  height:clamp(320px,70vw,680px);
+  width:100%;
+  /* hauteur définie dynamiquement par JS, valeur par défaut */
+  height:clamp(500px, 75vw, 760px);
   margin:0 auto;
+  max-width:800px;
 }
 
-/* Centre : légende */
+/* Centre : légende — z-index élevé pour passer AU-DESSUS des bulles */
 .stats-center{
   position:absolute; top:50%; left:50%;
   transform:translate(-50%,-50%);
-  text-align:center; z-index:10;
+  text-align:center; z-index:30;
   width:220px; pointer-events:none;
   transition:opacity .3s ease;
 }
@@ -57,8 +59,10 @@
 .orbit-bubble{
   position:absolute;
   width:92px; height:92px;
+  /* translate pour centrer sur le point calculé en px */
   transform:translate(-50%,-50%);
   cursor:pointer;
+  z-index:5;
 }
 .orbit-bubble-inner{
   width:100%; height:100%; border-radius:50%;
@@ -86,9 +90,10 @@
   color:#11131c; line-height:1;
 }
 
-/* Animation de rotation */
+/* Animation de rotation — le ring tourne autour du centre du wrap */
 .stats-orbit-ring{
   position:absolute; inset:0;
+  transform-origin:center center;
   animation:orbitSpin 80s linear infinite;
 }
 .stats-orbit-ring:hover{ animation-play-state:paused; }
@@ -98,22 +103,19 @@
   from{ transform:rotate(0deg); }
   to{ transform:rotate(360deg); }
 }
-/* Les bulles contre-tournent */
-.orbit-bubble{ animation:orbitSpinReverse 80s linear infinite; }
+/* Les bulles contre-tournent pour rester droites */
+.orbit-bubble{
+  animation:orbitSpinReverse 80s linear infinite;
+}
 .stats-orbit-ring:hover .orbit-bubble,
 .stats-orbit-wrap.orbit-paused .orbit-bubble{ animation-play-state:paused; }
 @keyframes orbitSpinReverse{
   from{ transform:translate(-50%,-50%) rotate(0deg); }
   to{ transform:translate(-50%,-50%) rotate(-360deg); }
 }
-/* Survolé : scale override */
 .orbit-bubble:hover{
-  animation:orbitSpinReverseHover 80s linear infinite;
   z-index:20;
-}
-@keyframes orbitSpinReverseHover{
-  from{ transform:translate(-50%,-50%) rotate(0deg) scale(1); }
-  to{ transform:translate(-50%,-50%) rotate(-360deg) scale(1); }
+  animation-play-state:paused;
 }
 
 /* ── Grille statique (mobile / prefers-reduced-motion) ── */

@@ -1,6 +1,8 @@
-// Section Stats / Impact — cercle orbital avec légende centrale au hover
+// Section Stats / Impact — cercle orbital avec légende centrale au hover — bilingue
 import { ICONS } from "../../core/icons.js";
 import { STATS } from "./stats.data.js";
+import { currentLang } from "../../core/i18n.js";
+import { T } from "../../core/translations.js";
 
 function iconForStat(s){
   const num   = s.num.toLowerCase();
@@ -38,11 +40,9 @@ function animateCount(el){
 }
 
 /* ── Rendu orbital ── */
-function renderOrbit(container){
-  const N      = STATS.length;
-  const radius = Math.min(260, container.clientWidth * 0.44) || 240;
-
-  let activeIdx = 0;
+function renderOrbit(container, hint){
+  hint = hint || "SURVOLEZ UN CHIFFRE";
+  const N = STATS.length;
 
   const wrap = document.createElement("div");
   wrap.className = "stats-orbit-wrap";
@@ -51,7 +51,7 @@ function renderOrbit(container){
     <div class="stats-center" id="statsCenter">
       <div class="stats-center-num" data-count="${STATS[0].num}" id="statsCenterNum">${STATS[0].num}</div>
       <div class="stats-center-label" id="statsCenterLabel">${STATS[0].label}</div>
-      <div class="stats-center-hint">SURVOLEZ UN CHIFFRE</div>
+      <div class="stats-center-hint">${hint}</div>
     </div>`;
   container.appendChild(wrap);
 
@@ -59,16 +59,31 @@ function renderOrbit(container){
   const centerNum = wrap.querySelector("#statsCenterNum");
   const centerLbl = wrap.querySelector("#statsCenterLabel");
 
-  // Placer les bulles sur le cercle
-  STATS.forEach((s, i) => {
-    const angle = (i / N) * Math.PI * 2 - Math.PI / 2;
-    const x     = 50 + (radius / (wrap.clientWidth  || 560)) * 50 * Math.cos(angle);
-    const y     = 50 + (radius / (wrap.clientHeight || 560)) * 50 * Math.sin(angle);
+  // Calcul du rayon APRÈS insertion dans le DOM (taille réelle disponible)
+  function getRadius(){
+    const size = wrap.clientWidth || 720;
+    // Pour 14 bulles de 92px, il faut au moins 2π*r / 14 > 100px → r > 223px
+    // On prend le max entre 46% de la largeur et 240px, plafonné à 340px
+    return Math.min(340, Math.max(240, size * 0.44));
+  }
 
+  function placeBubbles(){
+    const r = getRadius();
+    const size = wrap.clientWidth || 720;
+    ring.querySelectorAll(".orbit-bubble").forEach((bubble, i) => {
+      const angle = (i / N) * Math.PI * 2 - Math.PI / 2;
+      const cx = size / 2 + r * Math.cos(angle);
+      const cy = (wrap.clientHeight || size) / 2 + r * Math.sin(angle);
+      // Utiliser px plutôt que % pour éviter les distorsions sur rectangle non carré
+      bubble.style.left = cx + "px";
+      bubble.style.top  = cy + "px";
+    });
+  }
+
+  // Créer les bulles d'abord
+  STATS.forEach((s, i) => {
     const bubble = document.createElement("div");
     bubble.className = "orbit-bubble";
-    bubble.style.left = x + "%";
-    bubble.style.top  = y + "%";
     bubble.setAttribute("tabindex", "0");
     bubble.setAttribute("aria-label", s.num + " — " + s.label);
     bubble.innerHTML = `
@@ -90,16 +105,29 @@ function renderOrbit(container){
       bubble.classList.remove("active");
       wrap.classList.remove("orbit-paused");
     }
-
     bubble.addEventListener("mouseenter", activate);
     bubble.addEventListener("mouseleave", deactivate);
     bubble.addEventListener("focus",      activate);
     bubble.addEventListener("blur",       deactivate);
-
     ring.appendChild(bubble);
   });
 
-  // Compter les nombres au scroll
+  // Placer après insertion (taille connue)
+  requestAnimationFrame(() => {
+    placeBubbles();
+    // Ajuster la hauteur du wrap selon le rayon réel + une bulle
+    const r = getRadius();
+    wrap.style.height = (r * 2 + 120) + "px";
+  });
+
+  // Replacer au resize
+  window.addEventListener("resize", () => {
+    placeBubbles();
+    const r = getRadius();
+    wrap.style.height = (r * 2 + 120) + "px";
+  }, { passive: true });
+
+  // Compteurs au scroll
   const countIO = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if(!e.isIntersecting) return;
@@ -107,7 +135,7 @@ function renderOrbit(container){
       animateCount(centerNum);
       countIO.unobserve(wrap);
     });
-  }, { threshold: 0.3 });
+  }, { threshold: 0.2 });
   countIO.observe(wrap);
 }
 
@@ -137,21 +165,23 @@ export function initStats(){
   const section = document.getElementById("stats");
   if(!section) return;
 
-  // En-tête
-  const inner = section.querySelector(".section-inner");
-  if(!inner) return;
+  function render(lang){
+    const t = T[lang]||T.fr;
+    const inner = section.querySelector(".section-inner");
+    if(!inner) return;
+    inner.innerHTML = `
+      <div class="stats-header" data-reveal>
+        <h2>${t["stats-h2"]}</h2>
+        <p>${t["stats-sub"]}</p>
+      </div>
+      <div id="statsContainer"></div>`;
+    const container = document.getElementById("statsContainer");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canOrbit     = window.matchMedia("(min-width:900px)").matches && !reduceMotion;
+    if(canOrbit) renderOrbit(container, t["stats-hint"]||"SURVOLEZ UN CHIFFRE");
+    else         renderStatic(container);
+  }
 
-  inner.innerHTML = `
-    <div class="stats-header" data-reveal>
-      <h2>Des résultats <span class="grad-text">mesurés, pas promis</span></h2>
-      <p>Chaque chiffre vient d'une mission réelle. Survolez-le pour voir son contexte.</p>
-    </div>
-    <div id="statsContainer"></div>`;
-
-  const container = document.getElementById("statsContainer");
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const canOrbit     = window.matchMedia("(min-width:900px)").matches && !reduceMotion;
-
-  if(canOrbit) renderOrbit(container);
-  else         renderStatic(container);
+  render(currentLang);
+  window.addEventListener("langchange",({ detail:{lang} })=>render(lang));
 }
