@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edem Cyrille Sossouvi — Optimiseur de Processus</title>
+<meta name="description" content="Portfolio d'Edem Cyrille Sossouvi — Responsable Opérations &amp; Optimisation des Processus, Data &amp; Performance, Management d'Équipes.">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- core : socle partagé par toutes les sections -->
+<link rel="stylesheet" href="assets/core/variables.css">
+<link rel="stylesheet" href="assets/core/reset.css">
+<link rel="stylesheet" href="assets/core/background.css">
+<link rel="stylesheet" href="assets/core/buttons.css">
+<link rel="stylesheet" href="assets/core/reveal.css">
+<link rel="stylesheet" href="assets/core/layout.css">
+<link rel="stylesheet" href="assets/core/nav.css">
+<link rel="stylesheet" href="assets/core/socials.css">
+<!-- sections : un fichier indépendant par section -->
+<link rel="stylesheet" href="assets/sections/hero/hero.css">
+<link rel="stylesheet" href="assets/sections/stats/stats.css">
+<link rel="stylesheet" href="assets/sections/profil/profil.css">
+<link rel="stylesheet" href="assets/sections/competences/competences.css">
+<link rel="stylesheet" href="assets/sections/experience/experience.css">
+<link rel="stylesheet" href="assets/sections/events/events.css">
+<link rel="stylesheet" href="assets/sections/projects/projects.css">
+<link rel="stylesheet" href="assets/sections/projects/dashboard-demo.css">
+<link rel="stylesheet" href="assets/sections/certifications/certifications.css">
+<link rel="stylesheet" href="assets/sections/contact/contact.css">
+<link rel="stylesheet" href="assets/sections/footer/footer.css">
+<link rel="stylesheet" href="assets/sections/cinematic/cinematic.css">
+<link rel="stylesheet" href="assets/sections/roles/roles.css">
+<link rel="stylesheet" href="assets/sections/processus/processus.css">
+<link rel="stylesheet" href="assets/sections/cv-modal/cv-modal.css">
+<link rel="stylesheet" href="assets/sections/bandeau/bandeau.css">
+<link rel="stylesheet" href="assets/sections/peek/peek.css">
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <canvas id="particles"></canvas>
+  <div class="grid-overlay"></div>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+</div>
+
+<div class="progress-bar" id="scrollProgress"></div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav-logo">
+    <span class="logo-ring"><img src="assets/img/logo-avatar.jpg" alt="" width="36" height="36"></span>
+    <span class="logo-text">Edem<strong>Cyrille</strong></span>
+  </a>
+  <div class="nav-right">
+    <!-- Switch langue -->
+    <div class="nav-lang" role="group" aria-label="Langue">
+      <button class="nav-lang-btn" data-lang="fr">FR</button>
+      <button class="nav-lang-btn" data-lang="en">EN</button>
+    </div>
+    <!-- Toggle thème -->
+    <button class="nav-theme" id="navTheme" aria-label="Basculer le thème">
+      <!-- Soleil (dark mode) -->
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <!-- Lune (light mode) -->
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <!-- CV -->
+    <button class="nav-cv btn-cv-modal" data-fr="Télécharger le CV" data-en="Download Resume">Télécharger le CV</button>
+    <!-- Burger -->
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menuPanel" aria-label="Ouvrir le menu">
+      <span class="menu-toggle-bars"><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<div class="menu-panel" id="menuPanel" aria-hidden="true">
+  <button class="menu-close" id="menuClose" aria-label="Fermer le menu">
+    <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+  </button>
+  <!-- Contrôles langue + thème dans le panel -->
+  <div class="menu-controls">
+    <span class="menu-controls-label" data-fr="Langue" data-en="Language">Langue</span>
+    <div class="nav-lang">
+      <button class="nav-lang-btn" data-lang="fr">FR</button>
+      <button class="nav-lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+  <nav class="menu-links" id="menuLinks">
+    <a href="#processus"      data-nav data-fr="Méthode"        data-en="Method">Méthode</a>
+    <a href="#roles"          data-nav data-fr="Rôles"          data-en="Roles">Rôles</a>
+    <a href="#stats"          data-nav data-fr="Impact"         data-en="Impact">Impact</a>
+    <a href="#profil"         data-nav data-fr="Profil"         data-en="Profile">Profil</a>
+    <a href="#competences"    data-nav data-fr="Compétences"    data-en="Skills">Compétences</a>
+    <a href="#experience"     data-nav data-fr="Expérience"     data-en="Experience">Expérience</a>
+    <a href="#events"         data-nav data-fr="Évènements"     data-en="Events">Évènements</a>
+    <a href="#projets"        data-nav data-fr="Réalisations"   data-en="Work">Réalisations</a>
+    <a href="#certifications" data-nav data-fr="Certifications" data-en="Certifications">Certifications</a>
+    <a href="#contact"        data-nav data-fr="Contact"        data-en="Contact">Contact</a>
+  </nav>
+  <div class="menu-actions">
+    <button class="menu-action btn-cv-modal">
+      <span class="menu-action-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 3v11.2l4-4 1.4 1.4L11 18 4.6 11.6 6 10.2l4 4V3h2ZM4 20h16v2H4z"/></svg></span>
+      <span data-fr="Télécharger le CV" data-en="Download Resume">Télécharger le CV</span>
+    </button>
+    <a class="menu-action" id="menuMail" href="#">
+      <span class="menu-action-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5Z"/></svg></span>
+      <span data-fr="E-mail" data-en="Email">E-mail</span>
+    </a>
+    <a class="menu-action" id="menuLinkedin" href="#" target="_blank" rel="noopener">
+      <span class="menu-action-ic"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20.4 3H3.6A.6.6 0 0 0 3 3.6v16.8a.6.6 0 0 0 .6.6h16.8a.6.6 0 0 0 .6-.6V3.6a.6.6 0 0 0-.6-.6ZM8.3 18.2H5.7V9.9h2.6v8.3ZM7 8.8a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm11.2 9.4h-2.6v-4c0-1-.4-1.7-1.3-1.7-.7 0-1.1.5-1.3 1-.1.2-.1.5-.1.8v3.9h-2.6s.1-6.8 0-8.3h2.6v1.2c.3-.5 1-1.4 2.5-1.4 1.8 0 3.2 1.2 3.2 3.7v4.8Z"/></svg></span>
+      LinkedIn
+    </a>
+  </div>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-photo" aria-hidden="true"><img src="assets/img/photo.jpg" alt=""></div>
+    <div class="hero-tags" aria-hidden="true"><!-- colonnes injectées par hero.js --></div>
+    <div class="hero-inner">
+      <p class="eyebrow" data-reveal>Ouvert à la mobilité · Lomé, Togo</p>
+      <div class="avatar-wrap" data-reveal>
+        <div class="avatar-ring">
+          <div class="avatar-mono" id="avatarSlot">
+            <img src="assets/img/photo.jpg" alt="Photo d'Edem Cyrille Sossouvi" id="avatarPhoto" onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';">
+            <div class="avatar-fallback" id="avatarFallback">EC</div>
+          </div>
+        </div>
+        <span class="status-dot" title="Disponible pour de nouvelles opportunités"></span>
+      </div>
+      <h1 data-reveal>EDEM CYRILLE <span class="grad-text">SOSSOUVI</span></h1>
+      <p class="role-line" data-reveal>Responsable Opérations &amp; Optimisation des Processus <span class="dot">•</span> Data &amp; Performance <span class="dot">•</span> Management d'Équipes</p>
+      <p class="hero-tagline" data-reveal>Je transforme des opérations complexes en systèmes pilotés par la donnée — processus, équipes et performance, alignés vers un même résultat.</p>
+      <div class="hero-cta" data-reveal>
+        <a class="btn btn-primary" id="waHero" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" class="ic"><path fill="currentColor" d="M16 3C9 3 3 9 3 16c0 2.4.7 4.7 1.9 6.6L3 29l6.6-1.8A13 13 0 0 0 16 29c7 0 13-6 13-13S23 3 16 3Zm0 23.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 26.5 16 10.5 10.5 0 0 1 16 26.5Zm5.9-7.8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.3-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.3 3.5 5.6 4.8 2.8 1.1 3.4.9 4-.2.4-.6.6-1.6.4-1.9-.1-.1-.3-.2-.6-.3Z"/></svg>
+          Me contacter sur WhatsApp
+        </a>
+        <a class="btn btn-outline btn-cv-modal" href="#">
+          <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M12 3v11.2l4-4 1.4 1.4L11 18 4.6 11.6 6 10.2l4 4V3h2ZM4 20h16v2H4z"/></svg>
+          <span data-fr="Télécharger le CV" data-en="Download Resume">Télécharger le CV</span>
+        </a>
+      </div>
+      <div class="social-row" data-reveal id="socialRow"></div>
+      <button class="scroll-cue" id="scrollCue" aria-label="Défiler"><span></span></button>
+    </div>
+  </section>
+
+  <!-- BANDEAU DÉFILANT (v2) -->
+  <div class="bandeau-wrap"><div class="bandeau" aria-label="Domaines d'intervention">
+    <div class="bandeau-track">
+      <!-- contenu dupliqué par bandeau.js pour un défilement sans couture -->
+      <span>Optimisation des processus</span><i>✦</i>
+      <span>Data &amp; Performance</span><i>✦</i>
+      <span>Management d'équipes</span><i>✦</i>
+      <span>20 marchés internationaux</span><i>✦</i>
+      <span>Tableaux de bord &amp; KPI</span><i>✦</i>
+      <span>Amélioration continue</span><i>✦</i>
+      <span>Ouvert à la mobilité · Lomé</span><i>✦</i>
+    </div>
+  </div></div>
+
+  <!-- CINÉMATIQUE scroll-driven -->
+  <section class="cinematic" id="cinematic">
+    <div class="cinematic-scroll">
+      <div class="cinematic-sticky">
+        <!-- frames injectées par cinematic.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESSUS -->
+  <section class="processus section" id="processus">
+    <div class="section-inner">
+      <div class="processus-header"></div>
+      <div class="processus-grid"></div>
+    </div>
+  </section>
+
+  <!-- RÔLES / CASQUETTES -->
+  <section class="roles" id="roles">
+    <div class="section-inner">
+      <div class="roles-header">
+        <p class="tag" data-reveal>Mes Rôles</p>
+        <h2 data-reveal>Plusieurs casquettes, <span class="grad-text">une seule ambition</span></h2>
+        <p data-reveal>Passe la souris pour explorer chaque facette de mon parcours.</p>
+      </div>
+      <div class="roles-grid"></div>
+      <p class="roles-counter"><span>0</span> / 5 rôles explorés</p>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats" id="stats">
+    <div class="section-inner">
+      <div class="stats-header">
+        <p class="tag" data-reveal>L'impact</p>
+        <h2 data-reveal>Des résultats <span class="grad-text">mesurés, pas promis</span></h2>
+        <p data-reveal>Chaque chiffre vient d'une mission réelle. Survolez-le pour voir son contexte.</p>
+      </div>
+      <div id="statsGrid"></div>
+    </div>
+  </section>
+
+  <!-- PROFIL -->
+  <section class="section section-light" id="profil">
+    <div class="section-inner">
+      <p class="tag" data-reveal>01 · Profil</p>
+      <h2 data-reveal>Optimiser ce qui fonctionne, <span class="grad-text">réparer ce qui grince</span>.</h2>
+      <div class="profil-grid">
+        <p class="profil-text" data-reveal>
+          Professionnel de l'optimisation des processus, des opérations et de la performance, avec une expérience dans
+          la banque, les opérations technologiques, le conseil et la transformation digitale. J'interviens à l'interface
+          entre <strong>processus, données, équipes et performance</strong> pour structurer les activités, fiabiliser les
+          opérations et améliorer la prise de décision.
+        </p>
+        <p class="profil-text" data-reveal>
+          Mon parcours couvre le pilotage opérationnel, l'analyse de données, le management d'équipes, la relation
+          client, le développement commercial, la qualité et la conformité. Habitué à concevoir des procédures,
+          tableaux de bord et systèmes de suivi adaptés aux enjeux métiers — avec une approche orientée
+          <strong> résultats, amélioration continue</strong> et transformation des problématiques opérationnelles en
+          solutions concrètes.
+        </p>
+      </div>
+      <div class="edu-row" data-reveal>
+        <div class="edu-card">
+          <span class="edu-year">2021</span>
+          <p><strong>Licence fondamentale</strong> — Comptabilité, Contrôle &amp; Audit<br><span class="muted">Université de Lomé, Togo</span></p>
+        </div>
+        <div class="edu-card">
+          <span class="edu-year">2017</span>
+          <p><strong>Baccalauréat, Série D</strong> — Mathématiques &amp; SVT<br><span class="muted">Lycée NDA</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPETENCES -->
+  <section class="section section-light alt" id="competences">
+    <div class="section-inner">
+      <p class="tag" data-reveal>02 · Compétences</p>
+      <h2 data-reveal>Un répertoire construit <span class="grad-text">sur le terrain</span></h2>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section class="section section-light" id="experience">
+    <div class="section-inner">
+      <p class="tag" data-reveal>03 · Expérience</p>
+      <h2 data-reveal>Un parcours <span class="grad-text">multi-marchés</span></h2>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- EVENEMENTS -->
+  <section class="section section-light alt" id="events">
+    <div class="section-inner" style="max-width:100%; padding:0;">
+      <div class="section-inner" style="margin-bottom: 24px;">
+        <p class="tag" data-reveal>04 · Évènements</p>
+        <h2 data-reveal>Interventions &amp; <span class="grad-text">Masterclass</span></h2>
+      </div>
+      <div class="marquee-container" data-reveal>
+        <div class="marquee-track" id="eventsMarquee"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section class="section section-light" id="projets">
+    <div class="section-inner">
+      <p class="tag" data-reveal>05 · Réalisations</p>
+      <h2 data-reveal>Ce que j'ai <span class="grad-text">conçu et livré</span></h2>
+      <p class="profil-text" data-reveal style="margin-bottom:28px;">Un aperçu des ressources conçues (formations, fichiers, business cases…) et des sites vitrines livrés. Les ressources confidentielles ne sont visibles qu'en aperçu (jusqu'à 5 pages) — le reste est disponible sur demande.</p>
+      <div class="project-filters" id="projectFilters" data-reveal>
+        <button class="project-filter active" type="button" data-filter="all">Tous</button>
+        <button class="project-filter" type="button" data-filter="ressource">Ressources</button>
+        <button class="project-filter" type="button" data-filter="site">Sites Web</button>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="section section-light alt" id="certifications">
+    <div class="section-inner">
+      <p class="tag" data-reveal>06 · Certifications</p>
+      <h2 data-reveal>Apprentissage <span class="grad-text">continu</span></h2>
+      <div class="cert-grid" id="certGrid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="section-inner">
+      <p class="tag" data-reveal>07 · Contact</p>
+      <h2 data-reveal>On travaille <span class="grad-text">ensemble ?</span></h2>
+      <p class="profil-text" data-reveal>Un projet, une opportunité, une mission de conseil ? Le plus rapide est WhatsApp — un message est déjà prêt.</p>
+      <ol class="contact-steps" data-reveal>
+        <li><span>1</span>Vous m'écrivez</li>
+        <li><span>2</span>On clarifie le besoin</li>
+        <li><span>3</span>Je propose un plan d'action</li>
+      </ol>
+      <div class="contact-cta" data-reveal>
+        <a class="btn btn-primary btn-lg" id="waContact" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 32 32" class="ic"><path fill="currentColor" d="M16 3C9 3 3 9 3 16c0 2.4.7 4.7 1.9 6.6L3 29l6.6-1.8A13 13 0 0 0 16 29c7 0 13-6 13-13S23 3 16 3Zm0 23.5c-2.1 0-4.1-.6-5.8-1.6l-.4-.3-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 26.5 16 10.5 10.5 0 0 1 16 26.5Zm5.9-7.8c-.3-.2-1.9-1-2.2-1.1-.3-.1-.5-.2-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.3-.7.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.9-1.6.1-.2 0-.4-.1-.6-.1-.2-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.3 3.5 5.6 4.8 2.8 1.1 3.4.9 4-.2.4-.6.6-1.6.4-1.9-.1-.1-.3-.2-.6-.3Z"/></svg>
+          Démarrer une conversation WhatsApp
+        </a>
+        <a class="btn btn-outline btn-lg" id="mailContact" href="#">
+          <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5Z"/></svg>
+          Envoyer un e-mail
+        </a>
+      </div>
+      <div class="social-row social-row-lg" id="socialRowContact"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="section-inner footer-inner">
+    <p>© <span id="year"></span> Edem Cyrille Sossouvi — Optimiseur de Processus.</p>
+    <button id="backTop" class="btn btn-ghost btn-sm">↑ Haut de page</button>
+  </div>
+</footer>
+
+<div class="doc-modal" id="docModal" aria-hidden="true">
+  <div class="doc-modal-backdrop" id="docModalBackdrop"></div>
+  <div class="doc-modal-box" role="dialog" aria-modal="true" aria-labelledby="docModalTitle">
+    <button class="doc-modal-close" id="docModalClose" aria-label="Fermer l'aperçu">
+      <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+    </button>
+    <div class="doc-modal-header">
+      <span class="doc-modal-badge" id="docModalBadge">Document</span>
+      <h3 id="docModalTitle"></h3>
+    </div>
+    <div class="doc-modal-viewer">
+      <button class="doc-nav doc-nav-prev" id="docPrev" aria-label="Page précédente">
+        <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M15.4 6 9.4 12l6 6-1.4 1.4L6.6 12l7.4-7.4L15.4 6Z"/></svg>
+      </button>
+      <div class="doc-slides" id="docSlides"></div>
+      <button class="doc-nav doc-nav-next" id="docNext" aria-label="Page suivante">
+        <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M8.6 6 14.6 12l-6 6 1.4 1.4L17.4 12 10 4.6 8.6 6Z"/></svg>
+      </button>
+    </div>
+    <div class="doc-thumbs" id="docThumbs"></div>
+    <div class="doc-modal-dots" id="docDots"></div>
+  </div>
+</div>
+
+<div class="doc-full" id="docFull" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Lecture en plein écran">
+  <button class="doc-full-close" id="docFullClose" type="button" aria-label="Quitter le plein écran">
+    <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="m6.4 5 12.6 12.6-1.4 1.4L5 6.4 6.4 5Zm12.6 1.4L6.4 19 5 17.6 17.6 5 19 6.4Z"/></svg>
+  </button>
+  <button class="doc-nav doc-full-nav doc-full-prev" id="docFullPrev" type="button" aria-label="Page précédente">
+    <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M15.4 6 9.4 12l6 6-1.4 1.4L6.6 12l7.4-7.4L15.4 6Z"/></svg>
+  </button>
+  <div class="doc-full-stage" id="docFullStage"></div>
+  <button class="doc-nav doc-full-nav doc-full-next" id="docFullNext" type="button" aria-label="Page suivante">
+    <svg viewBox="0 0 24 24" class="ic"><path fill="currentColor" d="M8.6 6 14.6 12l-6 6 1.4 1.4L17.4 12 10 4.6 8.6 6Z"/></svg>
+  </button>
+  <div class="doc-full-counter" id="docFullCounter"></div>
+</div>
+
+<!-- CTA flottant (v2) : apparaît après le hero, se ferme avec « Pas maintenant » -->
+<aside class="peek" id="peek" aria-label="Contact rapide" hidden>
+  <img src="assets/img/photo.jpg" alt="" class="peek-avatar" width="44" height="44">
+  <div class="peek-body">
+    <p class="peek-title">Un process qui grince ?</p>
+    <a class="peek-link" id="peekWa" href="#" target="_blank" rel="noopener">Parlons-en sur WhatsApp →</a>
+  </div>
+  <button class="peek-close" id="peekClose" type="button" aria-label="Fermer">Pas maintenant</button>
+</aside>
+
+<script type="module" src="assets/main.js"></script>
+</body>
+</html>

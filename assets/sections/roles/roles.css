@@ -1,0 +1,184 @@
+/* =====================================================
+   SECTION RÔLES / CASQUETTES
+   Style martketing.fr : chaque rôle = une ligne
+   pleine largeur, photo immersive côté, texte côté.
+   ===================================================== */
+
+.roles{
+  position:relative; z-index:1;
+  background:var(--bg);
+  padding:100px 0 60px;
+}
+
+.roles-header{
+  text-align:center;
+  max-width:var(--maxw); margin:0 auto;
+  padding:0 28px 60px;
+}
+.roles-header .tag{ color:var(--orange-2); }
+.roles-header h2{
+  font-family:var(--ff-display);
+  font-size:clamp(28px,4.5vw,46px);
+  font-weight:800; color:var(--text);
+  margin-bottom:12px; max-width:none;
+}
+.roles-header p{ color:var(--muted); font-size:16px; max-width:500px; margin:0 auto; }
+
+/* ---- Grille : 1 colonne, lignes séparées ---- */
+.roles-grid{ display:flex; flex-direction:column; }
+
+/* ---- Ligne de rôle ---- */
+.role-item{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:480px;
+  border-top:1px solid rgba(255,255,255,.07);
+  overflow:hidden;
+  cursor:default;
+}
+.role-item:last-child{ border-bottom:1px solid rgba(255,255,255,.07); }
+
+/* Inversion gauche/droite */
+.role-item.reverse .role-img-wrap{ order:2; }
+.role-item.reverse .role-body{ order:1; }
+
+/* ---- Zone image ---- */
+.role-img-wrap{
+  position:relative;
+  overflow:hidden;
+  min-height:420px;
+}
+.role-img-wrap img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  transform:scale(1.06);
+  transition:transform .9s cubic-bezier(.4,0,.2,1), filter .6s ease;
+  filter:grayscale(.55) brightness(.85);
+  will-change:transform;
+}
+/* Overlay sombre par défaut */
+.role-img-overlay{
+  position:absolute; inset:0; z-index:1;
+  background:rgba(5,6,8,.52);
+  transition:background .6s ease;
+}
+/* Au hover : photo en couleur, zoom doux */
+.role-item:hover .role-img-wrap img,
+.role-item.active .role-img-wrap img{
+  transform:scale(1);
+  filter:grayscale(0) brightness(1);
+}
+.role-item:hover .role-img-overlay,
+.role-item.active .role-img-overlay{
+  background:rgba(5,6,8,.18);
+}
+
+/* Badge événement sur l'image */
+.role-event-badge{
+  position:absolute; z-index:2;
+  top:20px; left:20px;
+  font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+  background:rgba(0,102,204,.82); color:#fff;
+  border-radius:999px; padding:5px 15px;
+  backdrop-filter:blur(8px);
+  opacity:0; transform:translateY(-8px);
+  transition:opacity .45s .1s, transform .45s .1s;
+}
+.role-item:hover .role-event-badge,
+.role-item.active .role-event-badge{
+  opacity:1; transform:translateY(0);
+}
+
+/* Numéro géant en bas de l'image */
+.role-num{
+  position:absolute; z-index:2;
+  bottom:16px; right:20px;
+  font-family:var(--ff-display);
+  font-size:clamp(56px,9vw,110px);
+  font-weight:900; line-height:1;
+  color:rgba(255,255,255,.07);
+  transition:color .5s, transform .5s;
+  pointer-events:none;
+  user-select:none;
+}
+.role-item:hover .role-num,
+.role-item.active .role-num{
+  color:rgba(0,102,204,.2);
+  transform:scale(1.06) translateX(-4px);
+}
+
+/* ---- Zone texte ---- */
+.role-body{
+  display:flex; flex-direction:column; justify-content:center;
+  padding:clamp(36px,5vw,80px) clamp(32px,5vw,80px);
+  background:var(--bg);
+  transition:background .4s;
+}
+.role-item:hover .role-body,
+.role-item.active .role-body{
+  background:rgba(0,102,204,.03);
+}
+
+.role-label{
+  font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+  color:var(--blue-2); margin-bottom:14px; opacity:.7;
+}
+.role-title{
+  font-family:var(--ff-display);
+  font-size:clamp(22px,3vw,38px);
+  font-weight:800; line-height:1.15;
+  color:var(--text); margin-bottom:18px;
+  transition:color .35s;
+}
+.role-item:hover .role-title,
+.role-item.active .role-title{ color:var(--blue-2); }
+
+.role-desc{
+  color:var(--muted); font-size:15px; line-height:1.75;
+  margin-bottom:26px; max-width:400px;
+}
+
+.role-tags{ display:flex; flex-wrap:wrap; gap:8px; }
+.role-tag{
+  font-size:11px; font-weight:600; letter-spacing:.07em;
+  padding:5px 14px; border-radius:999px;
+  border:1px solid rgba(255,255,255,.1);
+  color:rgba(255,255,255,.45);
+  background:rgba(255,255,255,.025);
+  transition:border-color .3s, color .3s;
+}
+.role-item:hover .role-tag{
+  border-color:rgba(47,155,255,.25);
+  color:rgba(255,255,255,.65);
+}
+
+/* ---- Compteur ---- */
+.roles-counter{
+  text-align:center; padding:40px 20px 0;
+  font-size:12px; font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase;
+  color:var(--muted);
+}
+.roles-counter span{
+  color:var(--blue-2);
+  font-size:20px; font-weight:800;
+  vertical-align:middle; margin:0 6px;
+}
+
+/* ---- Responsive ---- */
+@media(max-width:860px){
+  .role-item{
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
+  .role-item.reverse .role-img-wrap{ order:0; }
+  .role-item.reverse .role-body{ order:0; }
+  .role-img-wrap{ min-height:280px; }
+  .role-img-wrap img{ position:relative; height:280px; transform:scale(1); filter:grayscale(0) brightness(1); }
+  .role-img-overlay{ background:rgba(5,6,8,.2); }
+  .role-event-badge{ opacity:1; transform:none; }
+  .role-num{ display:none; }
+  .role-body{ padding:28px 24px 36px; }
+}

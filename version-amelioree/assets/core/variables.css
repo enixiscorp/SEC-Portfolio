@@ -1,0 +1,63 @@
+/* ── MODE SOMBRE (défaut) ── */
+:root{
+  --bg: #050608;
+  --bg-alt: #07080d;
+  --bg-card: #0b0e18;
+  --bg-light: #ffffff;
+  --bg-light-alt: #f6f7f9;
+  --card: rgba(255,255,255,0.045);
+  --card-border: rgba(255,255,255,0.09);
+  --text: #eef1f8;
+  --text-inv: #11131c;
+  --muted: #8d96ab;
+  --blue: #0066cc;
+  --blue-2: #2f9bff;
+  --orange: #cc0000;
+  --orange-2: #ff3333;
+  --grad: var(--blue);
+  --shadow-blue: 0 4px 12px rgba(0,102,204,0.15);
+  --shadow-orange: 0 4px 12px rgba(204,0,0,0.15);
+  --radius: 20px;
+  --maxw: 1180px;
+  --ff-display: 'Outfit', sans-serif;
+  --ff-body: 'Outfit', sans-serif;
+  --nav-bg: rgba(5,6,8,0.55);
+  --nav-bg-scrolled: rgba(5,6,8,0.92);
+  --nav-panel-bg: #0b0e18;
+  --section-light-bg: #ffffff;
+  --section-light-alt-bg: #f6f7f9;
+}
+
+/* ── MODE CLAIR ── */
+html[data-theme="light"]{
+  --bg: #f4f6fb;
+  --bg-alt: #edf0f7;
+  --bg-card: #ffffff;
+  --bg-light: #ffffff;
+  --bg-light-alt: #f4f6fb;
+  --card: rgba(0,0,0,0.04);
+  --card-border: rgba(0,0,0,0.1);
+  --text: #0d1020;
+  --text-inv: #eef1f8;
+  --muted: #5c6478;
+  --blue: #0057b3;
+  --blue-2: #0066cc;
+  --orange: #b30000;
+  --orange-2: #cc1a1a;
+  --shadow-blue: 0 4px 18px rgba(0,86,179,0.18);
+  --shadow-orange: 0 4px 18px rgba(179,0,0,0.14);
+  --nav-bg: rgba(244,246,251,0.82);
+  --nav-bg-scrolled: rgba(244,246,251,0.97);
+  --nav-panel-bg: #ffffff;
+  --section-light-bg: #ffffff;
+  --section-light-alt-bg: #edf0f7;
+}
+
+/* Transition douce au changement de thème */
+*, *::before, *::after{
+  transition: background-color .35s ease, border-color .35s ease, color .2s ease, box-shadow .35s ease;
+}
+/* Exclure les animations déjà gérées */
+[data-reveal], .hero-tags-col, .glow, .char-stroke, .cinematic-frame, .role-img-wrap img{
+  transition: unset;
+}

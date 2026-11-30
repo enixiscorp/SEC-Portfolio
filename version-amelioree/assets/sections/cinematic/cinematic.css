@@ -1,0 +1,157 @@
+/* =====================================================
+   SECTION CINÉMATIQUE — scroll-driven avec vraies photos
+   ===================================================== */
+
+.cinematic{
+  position:relative; z-index:1;
+  background:var(--bg);
+  overflow:hidden;
+}
+
+/* Zone sticky — occupe toute la hauteur */
+.cinematic-sticky{
+  position:relative;
+  top:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* Conteneur — hauteur normale, pas de scroll hijacking */
+.cinematic-scroll{
+  height:100vh;
+}
+
+/* Cadre image */
+.cinematic-frame{
+  position:absolute; inset:0;
+  opacity:0;
+  transition:opacity .6s ease;
+  pointer-events:none;
+}
+.cinematic-frame.active{ opacity:1; }
+.cinematic-frame img{
+  width:100%; height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+  filter:grayscale(.15) contrast(1.05);
+}
+.cinematic-frame::after{
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(5,6,8,.2), rgba(5,6,8,.85) 80%),
+    linear-gradient(180deg, rgba(5,6,8,.3) 0%, var(--bg) 100%);
+}
+
+/* Overlay de contenu centré */
+.cinematic-content{
+  position:absolute;
+  bottom:10%;
+  left:50%;
+  transform:translateX(-50%);
+  text-align:center;
+  z-index:2;
+  width:100%;
+  max-width:700px;
+  padding:0 28px;
+  pointer-events:none;
+}
+.cinematic-badge{
+  display:inline-block;
+  font-size:11px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--blue-2);
+  border:1px solid rgba(0,102,204,.4); border-radius:999px;
+  padding:5px 16px; margin-bottom:14px;
+  background:rgba(0,102,204,.08);
+  opacity:0; transform:translateY(16px);
+  transition:opacity .5s ease .1s, transform .5s ease .1s;
+}
+.cinematic-title{
+  font-family:var(--ff-display); font-size:clamp(20px,3.5vw,34px);
+  font-weight:800; color:#fff;
+  opacity:0; transform:translateY(16px);
+  transition:opacity .5s ease .2s, transform .5s ease .2s;
+  text-shadow:0 2px 20px rgba(0,0,0,.7);
+  line-height:1.2;
+}
+.cinematic-frame.active .cinematic-badge,
+.cinematic-frame.active .cinematic-title{
+  opacity:1; transform:translateY(0);
+}
+
+/* Indicateurs de progression */
+.cinematic-dots{
+  position:absolute; bottom:28px; left:50%;
+  transform:translateX(-50%);
+  display:flex; gap:8px; z-index:3;
+}
+.cinematic-dot{
+  width:28px; height:3px; border-radius:2px;
+  background:rgba(255,255,255,.2);
+  transition:background .4s, width .4s;
+}
+.cinematic-dot.active{
+  background:var(--blue-2);
+  width:48px;
+}
+
+/* Numéro de frame */
+.cinematic-counter{
+  position:absolute; top:28px; right:28px;
+  font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+  color:rgba(255,255,255,.35); z-index:3;
+}
+
+/* ---- Personnage SVG ---- */
+.cinematic-character{
+  position:absolute;
+  right:clamp(40px, 8vw, 140px);
+  bottom:0;
+  width:clamp(180px, 20vw, 280px);
+  z-index:3;
+  opacity:0;
+  transform:translateY(40px) scale(.92);
+  transition:opacity .7s ease .3s, transform .7s cubic-bezier(.19,1,.22,1) .3s;
+  pointer-events:none;
+}
+.cinematic-character.visible{
+  opacity:1; transform:translateY(0) scale(1);
+}
+.cinematic-character svg{
+  width:100%; height:auto;
+  overflow:visible;
+}
+
+/* Traits du SVG qui se "dessinent" au scroll */
+.char-stroke{
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  transition:stroke-dashoffset 1.4s cubic-bezier(.4,0,.2,1);
+}
+.cinematic-character.draw .char-stroke{
+  stroke-dashoffset:0;
+}
+
+/* Icônes flottantes autour du personnage */
+.char-float{
+  position:absolute;
+  opacity:0;
+  transform:scale(.5) rotate(-10deg);
+  transition:opacity .5s ease, transform .5s cubic-bezier(.19,1,.22,1);
+}
+.char-float.show{
+  opacity:1; transform:scale(1) rotate(0deg);
+}
+.char-float-1{ top:18%; left:-48px; transition-delay:.4s; }
+.char-float-2{ top:38%; right:-48px; transition-delay:.6s; }
+.char-float-3{ bottom:28%; left:-40px; transition-delay:.8s; }
+.char-float svg{ width:36px; height:36px; }
+
+@media(max-width:768px){
+  .cinematic-character{ right:50%; transform:translateX(50%) translateY(40px) scale(.92); bottom:-20px; width:140px; }
+  .cinematic-character.visible{ transform:translateX(50%) translateY(0) scale(1); }
+  .char-float{ display:none; }
+}

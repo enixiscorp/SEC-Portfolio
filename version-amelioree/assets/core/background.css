@@ -1,0 +1,32 @@
+.bg-fx{position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;}
+#particles{position:absolute; inset:0; width:100%; height:100%;}
+.grid-overlay{
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(0,102,204,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,102,204,0.05) 1px, transparent 1px);
+  background-size:44px 44px;
+  opacity:.5;
+}
+.glow{position:absolute; border-radius:50%; pointer-events:none; filter:blur(90px); opacity:0; animation:glowPulse 8s ease-in-out infinite;}
+.glow-a{
+  width:600px; height:600px;
+  top:-120px; left:-100px;
+  background:radial-gradient(circle, rgba(0,102,204,0.18) 0%, transparent 70%);
+  animation-delay:0s;
+  opacity:1;
+}
+.glow-b{
+  width:500px; height:500px;
+  bottom:-80px; right:-80px;
+  background:radial-gradient(circle, rgba(204,0,0,0.13) 0%, transparent 70%);
+  animation-delay:-4s;
+  opacity:1;
+}
+@keyframes glowPulse{
+  0%,100%{ transform:scale(1) translate(0,0); opacity:.7; }
+  33%{ transform:scale(1.15) translate(30px,20px); opacity:1; }
+  66%{ transform:scale(.9) translate(-20px,30px); opacity:.5; }
+}
+
+.progress-bar{position:fixed; top:0; left:0; height:3px; width:0%; background:var(--blue); z-index:1000; transition:width .1s linear;}
